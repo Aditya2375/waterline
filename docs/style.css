@@ -1,0 +1,26 @@
+:root{--paper:#f3efe6;--ink:#0d2233;--mute:#5d6d78;--line:#d8d1c0;--w:#1b6f9a;--deep:#0b3f5e;--red:#c8432b;--serif:"Fraunces",Georgia,serif;--sans:Inter,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.water{position:fixed;inset:auto 0 0 0;height:100vh;z-index:0;pointer-events:none;transform:translateY(calc(100% - var(--lvl,.04)*100%));transition:transform .25s}
+.water i{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,111,154,.16),rgba(11,63,94,.34));border-top:2px solid rgba(27,111,154,.5)}
+.top,main,footer{position:relative;z-index:1}
+.top{display:flex;align-items:center;justify-content:space-between;width:min(1100px,calc(100% - 40px));margin:0 auto;padding:22px 0}
+.brand{font:900 24px var(--serif);text-decoration:none;color:var(--deep);letter-spacing:-.02em}.top nav{display:flex;gap:24px;font-size:14px}.top nav a{text-decoration:none;color:var(--mute)}.top nav a:hover{color:var(--ink)}
+main{width:min(1100px,calc(100% - 40px));margin:0 auto}
+.hero{padding:clamp(30px,7vw,90px) 0 20px}.eyebrow{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--w);margin:0 0 18px}
+h1{font:900 clamp(52px,10vw,130px)/.9 var(--serif);letter-spacing:-.04em;margin:0;color:var(--deep)}.lede{max-width:56ch;font-size:clamp(17px,2vw,20px);color:#2d4352;margin:26px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}
+.stat{background:rgba(243,239,230,.92);padding:18px 20px}.stat small{display:block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.stat b{display:block;font:700 clamp(26px,3.4vw,38px)/1.15 var(--serif);letter-spacing:-.02em;margin-top:6px}.stat em{font:400 12px var(--mono);font-style:normal;color:var(--mute)}.neg{color:var(--red)}
+.ctl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:50px 0 14px;font-size:14px;color:var(--mute)}
+.seg{display:flex;border:1px solid var(--ink);border-radius:99px;overflow:hidden}.seg button{font:500 14px var(--sans);padding:9px 16px;border:0;background:transparent;color:var(--ink);cursor:pointer}.seg button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+input[type=date]{font:500 13px var(--mono);padding:7px 9px;border:1px solid var(--line);background:#fffdf7;color:var(--ink);border-radius:8px}.w{display:flex;gap:10px;align-items:center}.w b{color:var(--ink);font-family:var(--mono);min-width:2ch}input[type=range]{accent-color:var(--w)}
+.chartbox{position:relative;background:rgba(255,253,247,.88);border:1px solid var(--line)}svg{display:block;width:100%;height:auto;touch-action:pan-y}
+svg text{font:400 11px var(--mono);fill:var(--mute)}svg .grid{stroke:#e5dfcf}.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font:400 12px/1.5 var(--mono);padding:8px 10px;border-radius:6px;white-space:nowrap}
+.legend{font:400 12px/2 var(--mono);color:var(--mute)}.k{display:inline-block;width:18px;height:3px;vertical-align:middle;margin:0 6px 0 14px}.k.a{background:var(--deep);height:4px}.k.b{background:#d99a2b}.k.c{background:#7f9a6b}.k.d{background:rgba(200,67,43,.4);height:10px}
+.panel{margin:70px 0;padding:34px 0 0;border-top:2px solid var(--ink)}h2{font:900 clamp(30px,4vw,46px)/1.05 var(--serif);letter-spacing:-.03em;margin:0 0 14px}.panel p{max-width:68ch}
+code,.mono{font-family:var(--mono);font-size:14px}pre{background:var(--ink);color:#e8f1f6;padding:18px;overflow:auto;border-radius:6px;line-height:1.7}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:34px}h3{font:700 20px var(--serif);margin:0 0 6px}
+footer{width:min(1100px,calc(100% - 40px));margin:0 auto;padding:30px 0 60px;display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}footer a{color:inherit}
+:focus-visible{outline:2px solid var(--w);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.water{transition:none}}
+@media (max-width:640px){.chartbox{overflow-x:auto}svg{min-width:680px}.stat b{font-size:26px}.top nav{display:none}.seg{flex-wrap:wrap;border-radius:14px}}

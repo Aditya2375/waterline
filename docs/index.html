@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waterline: how far under did a 60/40 portfolio go?</title>
+<meta name="description" content="Replay a 60/40 SPY/AGG portfolio through 2007-09 and 2020. Max drawdown with peak, trough and recovery dates. Real prices, hand-checkable.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fx.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="water" id="water" aria-hidden="true"><i></i></div>
+<header class="top"><a class="brand" href="#">Waterline</a><nav><a href="#replay">Replay</a><a href="#check">Check it</a><a href="#method">Method</a></nav></header>
+<main>
+<section class="hero">
+<p class="eyebrow">Crash replay, buy and hold, no rebalancing</p>
+<h1 id="h1">How far under<br>did it go?</h1>
+<p class="lede">Put 60% in SPY and 40% in AGG on the first day. Never touch it. Then watch the water line: the gap between where the portfolio is and the highest point it has ever reached.</p>
+<div class="stats" id="stats" aria-live="polite"></div>
+</section>
+<section id="replay">
+<div class="ctl">
+<div class="seg" id="presets" role="tablist">
+<button data-a="2007-10-01" data-b="2009-03-31" aria-selected="true">Oct 2007 – Mar 2009</button>
+<button data-a="2020-01-02" data-b="2020-12-31" aria-selected="false">2020</button>
+<button data-a="custom" aria-selected="false">Your own</button></div>
+<label>From <input type="date" id="from"></label><label>To <input type="date" id="to"></label>
+<label class="w">SPY weight <b id="wv">60</b>%<input type="range" id="w" min="0" max="100" step="5" value="60"></label>
+</div>
+<div class="chartbox"><svg id="chart" viewBox="0 0 1000 520" role="img" aria-label="Portfolio value and drawdown over the chosen window"></svg><div class="tip" id="tip" hidden></div></div>
+<p class="legend"><span class="k a"></span> 60/40 portfolio <span class="k b"></span> SPY alone <span class="k c"></span> AGG alone <span class="k d"></span> underwater (below the previous high). Start of window = 100. Hover or touch to read a day.</p>
+</section>
+<section id="check" class="panel">
+<h2>Check the maths by hand</h2>
+<p>Four values: <code>100, 120, 90, 108</code>. The total is 108 / 100 - 1 = <b>+8%</b>. The highest point is 120, the lowest after it is 90, so the worst drawdown is 90 / 120 - 1 = <b>-25%</b>. It ends at 108, still 108 / 120 - 1 = <b>-10%</b> under the high, so it has not recovered. The page runs the same code on those four values:</p>
+<pre id="selftest" class="mono"></pre>
+</section>
+<section id="method" class="panel cols">
+<div><h3>Portfolio</h3><p>Value = w × SPY / SPY<sub>start</sub> + (1 − w) × AGG / AGG<sub>start</sub>, so weights drift with the markets. No rebalancing, no fees, no taxes.</p></div>
+<div><h3>Drawdown</h3><p>At each day, value divided by the running high, minus 1. The maximum is the deepest point; its peak is the day of the high before it, the recovery is the first later day back at that high, or "not recovered in the window".</p></div>
+<div><h3>Data</h3><p>Daily adjusted closes from Yahoo Finance (distributions reinvested), so this is total return. Pricing is end of day; intraday lows are not shown. A past crash is not a forecast.</p></div>
+</section>
+</main>
+<footer><span>Waterline</span><a href="https://github.com/Aditya2375/waterline">Source on GitHub</a></footer>
+<script src="fx.js"></script><script src="app.js"></script></body></html>
